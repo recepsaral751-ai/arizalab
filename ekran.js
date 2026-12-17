@@ -1,3 +1,4 @@
+// ekran.js — EKRAN KATMANI: kullanıcıyla konuşur, ağ işini ag.js'ye bırakır
 const $ = id => document.getElementById(id);
 const DURUM_ADI = { acik: "Açık", inceleniyor: "İnceleniyor", cozuldu: "Çözüldü" };
 let canliKaynak = null;
@@ -16,7 +17,7 @@ function hataMetni(e) {
 }
 
 function kuyrukGoster() {
-  if (typeof kuyrukOku !== "function") return;      
+  if (typeof kuyrukOku !== "function") return;      // C2'den önce kuyruk yok
   let sayi;
   try { sayi = kuyrukOku().length; } catch (e) { sayi = "?"; }
   $("kuyrukSayi").textContent = sayi;
@@ -31,7 +32,7 @@ function kartYap(kimlik, k) {
   ust.className = "satir";
   const baslik = document.createElement("span");
   baslik.className = "baslik";
-  baslik.textContent = `${k.lab || "?"} · ${k.cihaz || "?"}`;   
+  baslik.textContent = `${k.lab || "?"} · ${k.cihaz || "?"}`;   // textContent: HTML olarak yorumlanmaz
   const etiket = document.createElement("span");
   etiket.className = "etiket " + (k.durum || "");
   etiket.textContent = DURUM_ADI[k.durum] || k.durum || "?";
@@ -87,7 +88,7 @@ async function listeyiYenile() {
   }
 }
 
-function yenilemeyiZamanla() {             
+function yenilemeyiZamanla() {             // art arda gelen olaylarda tek yenileme
   clearTimeout(yenilemeSaati);
   yenilemeSaati = setTimeout(listeyiYenile, 300);
 }
@@ -104,7 +105,7 @@ async function canliBaslat() {
   };
   canliKaynak.addEventListener("put", yenilemeyiZamanla);
   canliKaynak.addEventListener("patch", yenilemeyiZamanla);
-  canliKaynak.addEventListener("auth_revoked", () => {   
+  canliKaynak.addEventListener("auth_revoked", () => {   // jetonun süresi doldu
     localStorage.removeItem("jeton");
     canliBaslat();
   });
